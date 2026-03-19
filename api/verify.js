@@ -9,12 +9,11 @@
  * - STRIPE_SECRET_KEY: sk_test_... ou sk_live_...
  */
 
-import Stripe from 'stripe';
+const Stripe = require('stripe');
 
 // Inicializa Stripe SDK
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
   apiVersion: '2024-12-18.acacia',
-  typescript: true,
 });
 
 // CORS Headers
@@ -27,7 +26,7 @@ const corsHeaders = {
 /**
  * Handler principal da API
  */
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   // Pre-flight CORS
   if (req.method === 'OPTIONS') {
     return res.status(200).setHeader('Access-Control-Allow-Origin', '*').end();
@@ -135,7 +134,7 @@ export default async function handler(req, res) {
       metadata: paymentIntent.metadata || {},
       payment_method_types: paymentIntent.payment_method_types,
       receipt_url: paymentIntent.receipt_url,
-      client_secret: null, // Nunca expor client_secret
+      client_secret: null,
       last4: paymentIntent.payment_method?.card?.last4 || null,
       brand: paymentIntent.payment_method?.card?.brand || null
     });
@@ -179,14 +178,4 @@ export default async function handler(req, res) {
       hint: 'Tente novamente em alguns instantes'
     });
   }
-}
-
-/**
- * Configurações da Vercel
- */
-export const config = {
-  api: {
-    bodyParser: true,
-    externalResolver: true,
-  },
 };

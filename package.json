@@ -2,11 +2,9 @@
   "name": "all-stripe-verification",
   "version": "1.0.0",
   "description": "Site de verificação de pagamentos Stripe - All",
-  "type": "module",
   "scripts": {
     "dev": "npx serve .",
-    "dev:api": "vercel dev",
-    "build": "echo 'Build completo - site estático'"
+    "build": "echo 'Build completo'"
   },
   "keywords": [
     "stripe",
