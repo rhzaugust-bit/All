@@ -1,0 +1,19 @@
+<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Card body -->
+  <rect x="4" y="10" width="40" height="28" rx="4" fill="#F6F9FC" stroke="#E5E7EB" stroke-width="2"/>
+  
+  <!-- Card stripe -->
+  <rect x="4" y="10" width="40" height="8" rx="4" fill="#0A2540"/>
+  <rect x="4" y="14" width="40" height="4" fill="#0A2540"/>
+  
+  <!-- Chip -->
+  <rect x="8" y="22" width="10" height="8" rx="1.5" fill="#E5E7EB"/>
+  <path d="M13 22V30M8 26H18" stroke="#9CA3AF" stroke-width="1"/>
+  
+  <!-- Card number area -->
+  <rect x="8" y="34" width="20" height="2" rx="1" fill="#E5E7EB"/>
+  
+  <!-- Checkmark badge -->
+  <circle cx="36" cy="32" r="8" fill="#635BFF"/>
+  <path d="M33 32L35 34L39 30" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

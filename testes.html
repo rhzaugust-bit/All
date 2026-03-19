@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testes - All Stripe Verification</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #F6F9FC;
+      color: #0A2540;
+      padding: 2rem;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 6px rgba(10, 37, 64, 0.07);
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 1rem; }
+    p { margin-bottom: 1rem; color: #4B5563; }
+    code {
+      background: #F3F4F6;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-family: 'SF Mono', Consolas, monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #1F2937;
+      color: #F9FAFB;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    .test-card {
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      padding: 1rem;
+      margin: 1rem 0;
+    }
+    .test-card h3 {
+      font-size: 1rem;
+      color: #635BFF;
+      margin-bottom: 0.5rem;
+    }
+    .test-card.success { border-left: 4px solid #00D924; }
+    .test-card.error { border-left: 4px solid #DF1B41; }
+    .test-card.pending { border-left: 4px solid #F79009; }
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: #635BFF;
+      color: white;
+      border: none;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 0.5rem;
+    }
+    .btn:hover { background: #4B42E6; }
+    ul { margin-left: 1.5rem; margin-bottom: 1rem; }
+    li { margin: 0.5rem 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧪 Página de Testes</h1>
+    <p>Use os IDs abaixo para testar o sistema de verificação</p>
+    
+    <h2>✅ IDs de Teste - Sucesso</h2>
+    <div class="test-card success">
+      <h3>Pagamento Válido (Sucesso)</h3>
+      <p><strong>ID:</strong> <code>pi_test1234567890</code></p>
+      <p><strong>Email:</strong> <code>cliente@exemplo.com</code></p>
+      <p><strong>Valor:</strong> <code>150,00</code></p>
+      <a href="index.html" class="btn">Testar Agora</a>
+    </div>
+    
+    <div class="test-card success">
+      <h3>Pagamento Válido (Outro)</h3>
+      <p><strong>ID:</strong> <code>ch_abc123456789012</code></p>
+      <p><strong>Email:</strong> <code>qualquer@email.com</code></p>
+      <a href="index.html" class="btn">Testar Agora</a>
+    </div>
+    
+    <h2>⏳ IDs de Teste - Pendente</h2>
+    <div class="test-card pending">
+      <h3>Pagamento em Processamento</h3>
+      <p><strong>ID:</strong> <code>pi_pending12345678</code></p>
+      <p><strong>Email:</strong> <code>pending@teste.com</code></p>
+      <a href="index.html" class="btn">Testar Agora</a>
+    </div>
+    
+    <h2>❌ IDs de Teste - Erro</h2>
+    <div class="test-card error">
+      <h3>ID Inválido (Prefixo)</h3>
+      <p><strong>ID:</strong> <code>invalido123</code></p>
+      <p><strong>Erro:</strong> Deve começar com "pi_", "ch_" ou "py_"</p>
+      <a href="index.html" class="btn">Testar Agora</a>
+    </div>
+    
+    <div class="test-card error">
+      <h3>ID Muito Curto</h3>
+      <p><strong>ID:</strong> <code>pi_123</code></p>
+      <p><strong>Erro:</strong> Mínimo 15 caracteres</p>
+      <a href="index.html" class="btn">Testar Agora</a>
+    </div>
+    
+    <div class="test-card error">
+      <h3>Pagamento Não Encontrado</h3>
+      <p><strong>ID:</strong> <code>pi_fail1234567890</code></p>
+      <p><strong>Erro:</strong> Pagamento não encontrado</p>
+      <a href="index.html" class="btn">Testar Agora</a>
+    </div>
+    
+    <h2>📋 Como Testar</h2>
+    <ol>
+      <li>Copie um dos IDs de teste acima</li>
+      <li>Vá para a <a href="index.html">página principal</a></li>
+      <li>Cole o ID no campo "ID da Transação"</li>
+      <li>Preencha o email correspondente</li>
+      <li>Clique em "Verificar Pagamento"</li>
+      <li>Observe o resultado</li>
+    </ol>
+    
+    <h2>🔧 Comportamentos</h2>
+    <ul>
+      <li><strong>Sucesso:</strong> Mostra card verde com detalhes do pagamento</li>
+      <li><strong>Pendente:</strong> Mostra card amarelo indicando processamento</li>
+      <li><strong>Erro:</strong> Mostra notificação vermelha com mensagem de erro</li>
+      <li><strong>Validação:</strong> Valida em tempo real enquanto digita</li>
+    </ul>
+    
+    <h2>🌐 Links Úteis</h2>
+    <ul>
+      <li><a href="index.html">🏠 Página Principal</a></li>
+      <li><a href="mailto:suporte@all.com">📧 suporte@all.com</a></li>
+      <li><a href="tel:+5511999999999">📞 (11) 99999-9999</a></li>
+    </ul>
+  </div>
+</body>
+</html>

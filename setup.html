@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuração - All Stripe Verification</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .container {
+      background: white;
+      border-radius: 16px;
+      padding: 3rem;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    h1 {
+      font-size: 1.75rem;
+      color: #1a202c;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      color: #718096;
+      margin-bottom: 2rem;
+    }
+    .status {
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin: 1.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .status.success {
+      background: #c6f6d5;
+      border: 2px solid #48bb78;
+      color: #22543d;
+    }
+    .status.error {
+      background: #fed7d7;
+      border: 2px solid #f56565;
+      color: #742a2a;
+    }
+    .status.warning {
+      background: #feebc8;
+      border: 2px solid #ed8936;
+      color: #7c2d12;
+    }
+    .status-icon {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn:hover {
+      background: #5a67d8;
+    }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #4a5568;
+    }
+    .btn-secondary:hover {
+      background: #cbd5e0;
+    }
+    .steps {
+      background: #f7fafc;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .step {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .step:last-child {
+      margin-bottom: 0;
+    }
+    .step-number {
+      width: 32px;
+      height: 32px;
+      background: #667eea;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    .step-content {
+      flex: 1;
+    }
+    .step-title {
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 0.25rem;
+    }
+    .step-desc {
+      color: #718096;
+      font-size: 0.9rem;
+    }
+    code {
+      background: #edf2f7;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-family: 'SF Mono', Consolas, monospace;
+      font-size: 0.85em;
+      color: #2d3748;
+    }
+    a {
+      color: #667eea;
+      text-decoration: underline;
+    }
+    .actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .loading {
+      text-align: center;
+      padding: 2rem;
+    }
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid #e2e8f0;
+      border-top-color: #667eea;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 1rem;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚙️ Configuração da Stripe</h1>
+    <p class="subtitle">Verifique o status da integração com a Stripe API</p>
+
+    <div id="status-container">
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Verificando configuração...</p>
+      </div>
+    </div>
+
+    <div id="setup-steps" class="steps" style="display: none;">
+      <h3 style="margin-bottom: 1rem; color: #2d3748;">Como Configurar</h3>
+      
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <div class="step-title">Obtenha sua Stripe Secret Key</div>
+          <div class="step-desc">
+            Acesse <a href="https://dashboard.stripe.com/apikeys" target="_blank">dashboard.stripe.com/apikeys</a> e copie sua Test Secret Key (sk_test_...)
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <div class="step-title">Configure na Vercel</div>
+          <div class="step-desc">
+            Vá em Settings → Environment Variables e adicione <code>STRIPE_SECRET_KEY</code> com sua chave
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <div class="step-title">Redeploy</div>
+          <div class="step-desc">
+            Faça um novo deploy para aplicar a variável de ambiente
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions" id="actions" style="display: none;">
+      <a href="index.html" class="btn">Ir para Verificação</a>
+      <button class="btn btn-secondary" onclick="window.location.reload()">Testar Novamente</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { isStripeConfigured } from './js/stripe-api.js';
+
+    async function checkConfiguration() {
+      const container = document.getElementById('status-container');
+      const steps = document.getElementById('setup-steps');
+      const actions = document.getElementById('actions');
+
+      try {
+        const configured = await isStripeConfigured();
+
+        if (configured) {
+          // Stripe configurada com sucesso!
+          container.innerHTML = `
+            <div class="status success">
+              <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <strong>✅ Stripe Configurada!</strong>
+                <p style="margin-top: 0.25rem;">Sua integração com a Stripe API está funcionando perfeitamente.</p>
+              </div>
+            </div>
+          `;
+          steps.style.display = 'none';
+        } else {
+          // Stripe não configurada
+          container.innerHTML = `
+            <div class="status error">
+              <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <div>
+                <strong>❌ Stripe Não Configurada</strong>
+                <p style="margin-top: 0.25rem;">
+                  A variável de ambiente <code>STRIPE_SECRET_KEY</code> não está definida.
+                  Siga os passos abaixo para configurar.
+                </p>
+              </div>
+            </div>
+          `;
+          steps.style.display = 'block';
+          actions.style.display = 'flex';
+        }
+      } catch (error) {
+        console.error('Erro ao verificar configuração:', error);
+        
+        container.innerHTML = `
+          <div class="status warning">
+            <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <div>
+              <strong>⚠️ Erro ao Verificar</strong>
+              <p style="margin-top: 0.25rem;">
+                Não foi possível verificar a configuração. Verifique se a API está funcionando.
+              </p>
+            </div>
+          </div>
+        `;
+        steps.style.display = 'block';
+        actions.style.display = 'flex';
+      }
+    }
+
+    // Verifica ao carregar
+    checkConfiguration();
+  </script>
+</body>
+</html>
